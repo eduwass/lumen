@@ -23,6 +23,7 @@ pub enum ThemePreset {
     OneDark,
     SolarizedDark,
     SolarizedLight,
+    ShadesOfPurple,
 }
 
 impl FromStr for ThemePreset {
@@ -41,8 +42,9 @@ impl FromStr for ThemePreset {
             "one-dark" | "onedark" => Ok(Self::OneDark),
             "solarized-dark" => Ok(Self::SolarizedDark),
             "solarized-light" => Ok(Self::SolarizedLight),
+            "shades-of-purple" | "sop" => Ok(Self::ShadesOfPurple),
             _ => Err(format!(
-                "Unknown theme '{}'. Valid: default-dark, default-light, catppuccin-mocha, catppuccin-latte, dracula, nord, gruvbox-dark, gruvbox-light, one-dark, solarized-dark, solarized-light",
+                "Unknown theme '{}'. Valid: default-dark, default-light, catppuccin-mocha, catppuccin-latte, dracula, nord, gruvbox-dark, gruvbox-light, one-dark, solarized-dark, solarized-light, shades-of-purple",
                 s
             )),
         }
@@ -273,6 +275,7 @@ impl Theme {
             ThemePreset::OneDark => Self::one_dark(),
             ThemePreset::SolarizedDark => Self::solarized_dark(),
             ThemePreset::SolarizedLight => Self::solarized_light(),
+            ThemePreset::ShadesOfPurple => Self::shades_of_purple(),
         }
     }
 
@@ -455,6 +458,67 @@ impl Theme {
                 search_match_fg: Color::Rgb(40, 42, 54),
                 search_current_bg: Color::Rgb(255, 184, 108),
                 search_current_fg: Color::Rgb(40, 42, 54),
+            },
+        }
+    }
+
+    pub fn shades_of_purple() -> Self {
+        Self {
+            mode: ThemeMode::Dark,
+            syntax: SyntaxColors {
+                comment: Color::Rgb(179, 98, 255),             // #B362FF sopPurple (italic in VSCode)
+                keyword: Color::Rgb(255, 157, 0),              // #FF9D00 sopOrange
+                string: Color::Rgb(165, 255, 144),             // #A5FF90 sopGreenBright
+                number: Color::Rgb(255, 98, 140),              // #FF628C sopPink
+                function: Color::Rgb(250, 208, 0),             // #FAD000 sopYellow
+                function_macro: Color::Rgb(251, 148, 255),     // #FB94FF sopMagenta
+                r#type: Color::Rgb(128, 255, 187),             // #80FFBB mint green
+                variable_builtin: Color::Rgb(251, 148, 255),   // #FB94FF sopMagenta (this/self)
+                variable_member: Color::Rgb(255, 238, 128),    // #FFEE80 yellow-ish property
+                module: Color::Rgb(128, 255, 187),             // #80FFBB mint green (support)
+                operator: Color::Rgb(255, 157, 0),             // #FF9D00 sopOrange
+                tag: Color::Rgb(158, 255, 255),                // #9EFFFF sopCyan
+                attribute: Color::Rgb(250, 208, 0),            // #FAD000 sopYellow
+                label: Color::Rgb(251, 148, 255),              // #FB94FF sopMagenta
+                punctuation: Color::Rgb(225, 239, 255),        // #E1EFFF pale blue
+                default_text: Color::Rgb(225, 239, 255),       // #E1EFFF pale blue
+            },
+            diff: DiffColors {
+                added_bg: Color::Rgb(38, 52, 65),              // green tint on sopBg
+                added_gutter_bg: Color::Rgb(35, 75, 50),       // stronger green
+                added_gutter_fg: Color::Rgb(58, 217, 0),       // sopGreen
+                deleted_bg: Color::Rgb(62, 35, 60),            // red tint on sopBg
+                deleted_gutter_bg: Color::Rgb(80, 35, 50),     // stronger red
+                deleted_gutter_fg: Color::Rgb(236, 58, 55),    // sopRed
+                context_bg: Color::Rgb(45, 43, 85),            // sopBg
+                empty_placeholder_fg: Color::Rgb(30, 30, 63),  // sopBgElement
+                added_word_bg: Color::Rgb(40, 95, 55),         // vivid green highlight
+                deleted_word_bg: Color::Rgb(105, 40, 55),      // vivid red highlight
+            },
+            ui: UiColors {
+                border_focused: Color::Rgb(250, 208, 0),       // sopYellow (active border)
+                border_unfocused: Color::Rgb(165, 153, 233),    // #A599E9 sopFgMuted
+                text_primary: Color::Rgb(255, 255, 255),       // sopFg
+                text_secondary: Color::Rgb(179, 98, 255),      // sopPurple
+                text_muted: Color::Rgb(165, 153, 233),         // sopFgMuted
+                line_number: Color::Rgb(165, 153, 233),        // sopFgMuted
+                bg: Color::Rgb(45, 43, 85),                    // sopBg
+                footer_branch_bg: Color::Rgb(34, 34, 68),      // sopBgPanel
+                footer_branch_fg: Color::Rgb(179, 98, 255),    // sopPurple
+                status_added: Color::Rgb(58, 217, 0),          // sopGreen
+                status_modified: Color::Rgb(255, 157, 0),      // sopOrange
+                status_deleted: Color::Rgb(236, 58, 55),       // sopRed
+                stats_added: Color::Rgb(58, 217, 0),           // sopGreen
+                stats_removed: Color::Rgb(236, 58, 55),        // sopRed
+                selection_bg: Color::Rgb(179, 98, 255),        // sopPurple
+                selection_fg: Color::Rgb(255, 255, 255),       // sopFg
+                highlight: Color::Rgb(250, 208, 0),            // sopYellow
+                viewed: Color::Rgb(58, 217, 0),                // sopGreen
+                watching: Color::Rgb(255, 157, 0),             // sopOrange
+                search_match_bg: Color::Rgb(250, 208, 0),      // sopYellow
+                search_match_fg: Color::Rgb(45, 43, 85),       // sopBg
+                search_current_bg: Color::Rgb(255, 157, 0),    // sopOrange
+                search_current_fg: Color::Rgb(45, 43, 85),     // sopBg
             },
         }
     }
